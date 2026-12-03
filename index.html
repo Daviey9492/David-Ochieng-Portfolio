@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Ochieng | Portfolio</title>
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.6;
+      background: #f9f9f9;
+      color: #333;
+    }
+    header {
+      position: fixed;
+      width: 100%;
+      background: #111;
+      color: #fff;
+      padding: 20px 0;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    nav h1 {
+      font-weight: 600;
+      font-size: 22px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+    nav ul li {
+      margin-left: 20px;
+    }
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 300;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #00adb5;
+    }
+    section {
+      padding: 100px 20px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    #home {
+      padding-top: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    #home .intro {
+      flex: 1;
+      min-width: 280px;
+    }
+    #home h2 {
+      font-size: 40px;
+      margin-bottom: 16px;
+      color: #111;
+    }
+    #home p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 20px;
+    }
+    .btn-link {
+      display: inline-block;
+      background: #00adb5;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: background 0.3s;
+    }
+    .btn-link:hover {
+      background: #007580;
+    }
+    #home img.profile-pic {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 50%;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+      animation: float 3s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    #about, #projects, #contact {
+      background: #fff;
+      margin-top: 40px;
+      border-radius: 10px;
+      padding: 40px;
+      box-shadow: 0px 5px 15px rgba(0,0,0,0.1);
+    }
+    #about h2, #projects h2, #contact h2 {
+      margin-bottom: 16px;
+      color: #111;
+    }
+    .badge-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 24px;
+      align-items: center;
+    }
+    .badge-card {
+      background: #f4f4f4;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .badge-card img {
+      width: 82px;
+      height: 82px;
+      object-fit: contain;
+    }
+    .badge-card span {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+    }
+    #projects .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 16px;
+    }
+    .project-card {
+      background: #f4f4f4;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+    }
+    .project-card h3 {
+      margin-bottom: 8px;
+      color: #111;
+    }
+    .project-card p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 14px;
+    }
+    .project-card a {
+      color: #00adb5;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .project-card a:hover {
+      color: #007580;
+      text-decoration: underline;
+    }
+    #contact form {
+      display: flex;
+      flex-direction: column;
+    }
+    #contact input, #contact textarea {
+      margin: 10px 0;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+    #contact button {
+      background: #00adb5;
+      border: none;
+      color: white;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    #contact button:hover {
+      background: #007580;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #111;
+      color: #fff;
+      margin-top: 40px;
+    }
+    @media (max-width: 768px) {
+      #home {
+        flex-direction: column;
+        text-align: center;
+      }
+      #home img.profile-pic {
+        margin-top: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <h1>David Ochieng</h1>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home -->
+  <section id="home">
+    <div class="intro">
+      <h2>Hello, I’m David 👋</h2>
+      <p>
+        Third-year BSc Information Technology student at Maseno University and Full-Stack Web Developer building clean, responsive web applications and database-driven systems.
+      </p>
+      <a href="https://cbe-knec-project-management-system.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-link">
+        Explore Live Project
+      </a>
+    </div>
+    <img src="image.png" alt="Profile Picture" class="profile-pic">
+  </section>
+
+  <!-- About & Uploaded Badges -->
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      I am a Year 3 BSc IT student at Maseno University and a Full-Stack Web Developer experienced with HTML, CSS, JavaScript, TypeScript, Python, PHP, and relational databases. I build practical web solutions and maintain verified technical credentials in IT support, hardware upgrades, and networking.
+    </p>
+
+    <div class="badge-gallery">
+      <div class="badge-card">
+        <img src="SupportSpecialist.png" alt="Cisco IT Support Specialist Career Path">
+        <span>IT Support Specialist Career Path</span>
+      </div>
+      <div class="badge-card">
+        <img src="hardwareupgrade.png" alt="Cisco Hardware and Upgrade Support">
+        <span>Hardware and Upgrade Support</span>
+      </div>
+      <div class="badge-card">
+        <img src="CCNAITN__1_.png" alt="Cisco CCNA Introduction to Networks">
+        <span>CCNA: Introduction to Networks</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <h2>My Projects</h2>
+    <div class="grid">
+      <div class="project-card">
+        <div>
+          <h3>CBC / KNEC Project Management System</h3>
+          <p>Web platform built with TypeScript and Next.js for managing competency-based curriculum projects and institutional workflows.</p>
+        </div>
+        <a href="https://cbe-knec-project-management-system.vercel.app/" target="_blank" rel="noopener noreferrer">
+          Visit Live App &rarr;
+        </a>
+      </div>
+      <div class="project-card">
+        <div>
+          <h3>School &amp; Attendance Web System</h3>
+          <p>Full-stack application designed for student records, attendance tracking, and structured database management.</p>
+        </div>
+        <a href="https://github.com/Daviey9492" target="_blank" rel="noopener noreferrer">
+          GitHub Repository &rarr;
+        </a>
+      </div>
+      <div class="project-card">
+        <div>
+          <h3>E-Commerce &amp; Database Systems</h3>
+          <p>Web and database applications covering inventory tracking, user workflows, and structured data management.</p>
+        </div>
+        <a href="https://github.com/Daviey9492" target="_blank" rel="noopener noreferrer">
+          GitHub Repository &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+    <p id="msg"></p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 David Ochieng | BSc IT (Year 3) &amp; Full-Stack Web Developer</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    function sendMessage(e) {
+      e.preventDefault();
+      document.getElementById("msg").innerText = "✅ Thank you! Your message has been sent.";
+      e.target.reset();
+    }
+  </script>
+
+</body>
+</html>
